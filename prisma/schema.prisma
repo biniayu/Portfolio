@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  category   String
+  status     String   @default("LIVE")
+  summary    String
+  techStack  String
+  liveUrl    String?
+  repoUrl    String?
+  isFeatured Boolean  @default(false)
+  isVisible  Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isVisible, sortOrder])
+  @@index([category])
+}
